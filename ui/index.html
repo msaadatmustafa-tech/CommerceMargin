@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-product="commerce">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommerceMargin | Catalog margin and scenario analysis</title>
+<meta name="description" content="Compare catalog contribution, price thresholds and returns exposure using your costs.">
+<meta property="og:title" content="CommerceMargin">
+<meta property="og:description" content="Compare catalog contribution, price thresholds and returns exposure using your costs.">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Project"><a href="https://github.com/msaadatmustafa-tech/CommerceMargin">CommerceMargin on GitHub</a></nav>
+<h1>Know which SKUs carry the margin</h1><p>Compare catalog contribution, price thresholds and returns exposure using your costs.</p>
+</div></header>
+<main class="wrap">
+<section aria-labelledby="setup-title">
+<h2 id="setup-title">Set up a comparison</h2>
+<form id="analysis">
+<div id="local-options"><label for="files">Catalog CSV</label>
+<input id="files" type="file" accept=".csv,text/csv" required>
+<fieldset><legend>Scenario assumptions</legend>
+<div class="fields">
+<label>Price multiplier<input id="price_multiplier" type="number" min="0.00000001" max="10" step="any" value="1" required></label>
+<label>Shipping multiplier<input id="shipping_multiplier" type="number" min="0" max="10" step="any" value="1.2" required></label>
+<label>Ad rate increase (pp)<input id="ad_pct_delta" type="number" min="0" max="100" step="any" value="3" required></label>
+<label>Return rate increase (pp)<input id="return_pct_delta" type="number" min="0" max="100" step="any" value="5" required></label>
+<label>Refunded proportional fee (%)<input id="fee_refund_pct" type="number" min="0" max="100" step="any" value="0" required></label>
+</div></fieldset>
+<p class="note">Use one currency in each file. Up to 10,000 SKUs and 10 MB. Inputs stay on your device.</p></div>
+<div id="public-options" hidden><p class="note">This demo loads synthetic sample reports. Launch the local workspace to analyze your own files.</p><label for="preset">Sample scenario</label> <select id="preset"><option value="stress">Higher shipping, advertising and returns</option><option value="baseline">Unchanged baseline</option></select></div>
+<div class="actions"><button id="run" type="submit">Compare catalog</button><button id="sample" class="secondary" type="button">Run sample</button></div>
+</form>
+<p id="status" role="status"></p>
+</section>
+<section id="summary" hidden aria-labelledby="summary-title"><h2 id="summary-title">Overview</h2><div id="metrics" class="metrics"></div></section>
+<section id="results" hidden aria-labelledby="results-title"><h2 id="results-title">SKU economics</h2>
+<div class="toolbar">
+<label for="query" class="sr-only">Filter results</label><input id="query" type="search" placeholder="Filter results">
+<label for="category" class="sr-only">Filter by decision</label><select id="category"><option value="">All decisions</option><option value="LOSS">Loss</option><option value="BELOW_TARGET">Below target</option><option value="MEETS_TARGET">Meets target</option></select>
+<button id="csv" type="button" class="secondary">Export CSV</button><button id="json" type="button" class="secondary">Export JSON</button>
+</div>
+<div class="scroll" role="region" aria-label="SKU economics" tabindex="0"><table id="table"><caption class="sr-only">SKU economics</caption><thead><tr></tr></thead><tbody></tbody></table></div>
+<div class="pager"><button id="previous" class="secondary" type="button">Previous</button><span id="count" aria-live="polite"></span><button id="next" class="secondary" type="button">Next</button></div>
+</section>
+<footer>Maintained by Saadat Mustafa (Zari Khan)</footer>
+</main>
+</body>
+</html>

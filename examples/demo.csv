@@ -1,0 +1,6 @@
+sku,price,unit_cost,outbound_shipping,packaging,fixed_fee,fee_pct,ad_pct,return_pct,return_shipping,recover_cost_pct,target_margin_pct,monthly_units
+JACKET-DEMO,150,55,28,3,1,15,5,8,20,75,20,75
+BAG-DEMO,120,40,24,2,1,15,10,12,18,60,15,120
+KEYCHAIN-DEMO,20,7,8,1,0.5,10,5,5,8,20,20,220
+WALLET-DEMO,62,14,6,1,0.8,12,6,4,7,85,24,140
+BELT-DEMO,56,18,9,2,0.5,13,8,8,10,75,20,80
